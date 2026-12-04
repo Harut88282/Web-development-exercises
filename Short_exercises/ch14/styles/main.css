@@ -106,3 +106,21 @@ footer {
 		padding-bottom: 0; 
 	}
 }
+body {
+display: grid;
+grid-template-columns: repeat(12, minmax(0, 1fr));
+grid-template-rows: auto auto auto;
+}
+
+body > header,
+body > footer {
+grid-column: 1 / -1;
+}
+
+body > aside {
+grid-column: span 3;
+}
+
+body > section {
+grid-column: span 6;
+}
