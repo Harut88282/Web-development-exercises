@@ -369,3 +369,74 @@ width: 100%;
 margin: 0 0 16px;
 }
 }
+/* Shape Up 15: rotate the Additional resources icons */
+aside .resource-list li {
+position: relative;
+background-size: 0 0;
+}
+
+aside .resource-list li::before {
+content: "";
+position: absolute;
+left: 0;
+top: 50%;
+margin-top: -10px;
+width: 20px;
+height: 20px;
+background-image: inherit;
+background-size: contain;
+background-repeat: no-repeat;
+}
+
+@keyframes spin-resource-icon {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+aside .resource-list li:hover::before,
+aside .resource-list li:focus-within::before {
+animation: spin-resource-icon 1s linear infinite;
+}
+}
+
+/* Shape Up 15: dark color scheme */
+@media (prefers-color-scheme: dark) {
+html {
+color-scheme: dark;
+background-color: #101820;
+}
+
+body {
+background-color: #101820;
+color: #f5f5f5;
+}
+
+header {
+background: linear-gradient(#152535, #28577a);
+}
+
+header h2 {
+color: #d4eaff;
+}
+
+#nav_menu,
+#nav_menu ul,
+footer {
+background-color: #204b6c;
+}
+
+aside h2,
+section h3,
+.stress-page section h2 {
+color: #ffbc99;
+}
+
+main a {
+color: #9dd4ff;
+}
+
+aside .resource-list li::before {
+filter: invert(1);
+}
+}
